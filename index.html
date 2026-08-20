@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kairos ご提案書 | Web制作パートナーシップのご提案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F2EFE9;
+    --ink:#2B2B2B;
+    --blue:#1B3A5C;
+    --grid:#4A90A4;
+    --stamp:#C75B39;
+    --ochre:#D4A574;
+    --white:#FFFDF9;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  body{
+    font-family:"Zen Kaku Gothic New", sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.9;
+    letter-spacing:0.02em;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3{
+    font-family:"Shippori Mincho", serif;
+    color:var(--blue);
+  }
+
+  .grid-bg{
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size:28px 28px;
+    background-color:var(--paper);
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:8vh 8vw 6vh;
+    opacity:0.98;
+  }
+
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size:32px 32px;
+    opacity:0.14;
+    pointer-events:none;
+  }
+
+  .doc-tag{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-size:0.78rem;
+    letter-spacing:0.28em;
+    color:var(--blue);
+    border:1px solid var(--blue);
+    padding:6px 16px;
+    width:fit-content;
+    margin-bottom:36px;
+    background:var(--white);
+  }
+
+  .doc-tag::before{
+    content:"";
+    width:8px;height:8px;
+    border-radius:50%;
+    background:var(--stamp);
+    display:inline-block;
+  }
+
+  .hero h1{
+    font-size:clamp(2rem, 5vw, 3.4rem);
+    font-weight:700;
+    line-height:1.55;
+    max-width:14em;
+    position:relative;
+    z-index:2;
+  }
+
+  .hero h1 .accent{
+    position:relative;
+    display:inline-block;
+  }
+  .hero h1 .accent::after{
+    content:"";
+    position:absolute;
+    left:0;right:0;
+    bottom:-4px;
+    height:8px;
+    background:var(--ochre);
+    opacity:0.55;
+    z-index:-1;
+  }
+
+  .hero-sub{
+    margin-top:34px;
+    max-width:620px;
+    font-size:1rem;
+    color:#444;
+    z-index:2;
+    position:relative;
+  }
+
+  .stamp{
+    position:absolute;
+    right:6vw;
+    top:10vh;
+    width:120px;
+    height:120px;
+    border:3px solid var(--stamp);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--stamp);
+    font-family:"Shippori Mincho", serif;
+    font-weight:700;
+    font-size:1rem;
+    text-align:center;
+    transform:rotate(-14deg);
+    opacity:0.85;
+    letter-spacing:0.1em;
+  }
+
+  .measure-line{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:60px;
+    color:var(--blue);
+    font-size:0.8rem;
+    letter-spacing:0.15em;
+    max-width:500px;
+  }
+  .measure-line::before,.measure-line::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:var(--blue);
+  }
+
+  /* ===== SECTION COMMON ===== */
+  section{
+    padding:9vh 8vw;
+    position:relative;
+  }
+
+  .section-label{
+    font-size:0.78rem;
+    letter-spacing:0.3em;
+    color:var(--stamp);
+    margin-bottom:14px;
+    font-weight:700;
+  }
+
+  .section-title{
+    font-size:clamp(1.5rem, 3.4vw, 2.3rem);
+    margin-bottom:44px;
+    max-width:18em;
+  }
+
+  /* ===== UNDERSTANDING ===== */
+  .understand{
+    background:var(--white);
+    border-top:1px solid var(--grid);
+    border-bottom:1px solid var(--grid);
+  }
+
+  .understand-body{
+    display:flex;
+    gap:60px;
+    flex-wrap:wrap;
+  }
+
+  .understand-text{
+    flex:1 1 420px;
+    font-size:1.02rem;
+  }
+
+  .understand-text p{
+    margin-bottom:22px;
+  }
+
+  .understand-text strong{
+    color:var(--blue);
+    border-bottom:2px solid var(--ochre);
+  }
+
+  .blueprint-box{
+    flex:1 1 300px;
+    border:1px solid var(--grid);
+    padding:32px;
+    background:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size:18px 18px;
+    background-color:#EEF4F5;
+    position:relative;
+  }
+  .blueprint-box::before{
+    content:"NEEDS SKETCH";
+    position:absolute;
+    top:-12px;left:20px;
+    background:var(--paper);
+    padding:0 10px;
+    font-size:0.72rem;
+    letter-spacing:0.2em;
+    color:var(--blue);
+  }
+  .blueprint-box ul{
+    list-style:none;
+  }
+  .blueprint-box li{
+    padding:10px 0 10px 26px;
+    border-bottom:1px dashed rgba(27,58,92,0.3);
+    position:relative;
+    font-size:0.94rem;
+  }
+  .blueprint-box li:last-child{border-bottom:none;}
+  .blueprint-box li::before{
+    content:"□";
+    position:absolute;
+    left:0;
+    color:var(--stamp);
+  }
+
+  /* ===== VALUE CARDS ===== */
+  .value-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:26px;
+  }
+
+  .value-card{
+    background:var(--white);
+    border:1px solid #ddd6c9;
+    padding:32px 26px;
+    position:relative;
+    transition:transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .value-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 14px 26px rgba(27,58,92,0.12);
+  }
+  .value-card::before{
+    content:"";
+    position:absolute;
+    top:0;left:0;
+    width:0;height:0;
+    border-style:solid;
+    border-width:0 26px 26px 0;
+    border-color:transparent var(--paper) transparent transparent;
+  }
+  .value-num{
+    font-family:"Shippori Mincho", serif;
+    font-size:0.85rem;
+    color:var(--stamp);
+    letter-spacing:0.15em;
+    margin-bottom:14px;
+    display:block;
+  }
+  .value-card h3{
+    font-size:1.15rem;
+    margin-bottom:12px;
+    line-height:1.5;
+  }
+  .value-card p{
+    font-size:0.9rem;
+    color:#555;
+  }
+
+  /* ===== TIMELINE ===== */
+  .timeline-wrap{
+    background:var(--blue);
+    color:var(--white);
+  }
+  .timeline-wrap .section-label{color:var(--ochre);}
+  .timeline-wrap .section-title{color:var(--white);}
+
+  .timeline{
+    display:flex;
+    gap:0;
+    overflow-x:auto;
+    padding-bottom:10px;
+  }
+
+  .tstep{
+    flex:1 1 200px;
+    min-width:200px;
+    padding:26px 22px;
+    border-left:1px dashed rgba(255,255,255,0.35);
+    position:relative;
+  }
+  .tstep:first-child{border-left:none;}
+
+  .tstep .num{
+    width:38px;height:38px;
+    border:1px solid var(--ochre);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:"Shippori Mincho", serif;
+    color:var(--ochre);
+    margin-bottom:18px;
+    font-size:0.95rem;
+  }
+
+  .tstep h3{
+    color:var(--white);
+    font-size:1.02rem;
+    margin-bottom:10px;
+    font-weight:500;
+  }
+  .tstep p{
+    font-size:0.85rem;
+    color:#cfd9e2;
+  }
+
+  /* ===== CLOSING ===== */
+  .closing{
+    text-align:center;
+    padding-top:10vh;
+    padding-bottom:12vh;
+    position:relative;
+  }
+  .closing::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size:30px 30px;
+    opacity:0.1;
+  }
+  .closing-inner{position:relative;z-index:2;}
+
+  .closing h2{
+    font-size:clamp(1.6rem,4vw,2.4rem);
+    margin-bottom:24px;
+  }
+  .closing p{
+    max-width:560px;
+    margin:0 auto 40px;
+    color:#444;
+  }
+
+  .cta-stamp{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    width:170px;
+    height:170px;
+    border:3px solid var(--stamp);
+    border-radius:50%;
+    transform:rotate(-8deg);
+    color:var(--stamp);
+    font-family:"Shippori Mincho", serif;
+    font-weight:700;
+    letter-spacing:0.1em;
+    margin-bottom:36px;
+    line-height:1.6;
+  }
+  .cta-stamp span{font-size:0.75rem;letter-spacing:0.3em;}
+  .cta-stamp strong{font-size:1.3rem;}
+
+  .cta-btn{
+    display:inline-block;
+    background:var(--blue);
+    color:var(--white);
+    padding:18px 48px;
+    font-size:1rem;
+    letter-spacing:0.1em;
+    text-decoration:none;
+    border:1px solid var(--blue);
+    transition:all 0.25s ease;
+  }
+  .cta-btn:hover{
+    background:transparent;
+    color:var(--blue);
+  }
+
+  footer{
+    text-align:center;
+    padding:30px;
+    font-size:0.78rem;
+    color:#888;
+    background:var(--white);
+    border-top:1px solid #ddd6c9;
+    letter-spacing:0.1em;
+  }
+
+  @media (max-width:720px){
+    .stamp{display:none;}
+    .understand-body{flex-direction:column;}
+    section{padding:8vh 6vw;}
+    .timeline{flex-direction:column;}
+    .tstep{border-left:none;border-top:1px dashed rgba(255,255,255,0.35);}
+    .tstep:first-child{border-top:none;}
+  }
+</style>
+</head>
+<body>
+
+<section class="hero grid-bg">
+  <div class="doc-tag">KAIROS — PROPOSAL DOCUMENT</div>
+  <h1>聞き取ることも、<br>仕上げ切ることも。<br><span class="accent">一枚の図面</span>のように、<br>案件を描きます。</h1>
+  <p class="hero-sub">
+    mastusao 様<br>
+    「Web制作をヒアリング〜納品まで一貫して対応できる方」の募集を拝見し、
+    Kairosより制作パートナーとしてのご提案をお送りいたします。
+  </p>
+  <div class="measure-line">HEARING → DESIGN → BUILD → DELIVERY</div>
+  <div class="stamp">KAIROS<br>受託対応可</div>
+</section>
+
+<section class="understand">
+  <div class="section-label">01 / UNDERSTANDING</div>
+  <h2 class="section-title">今回のご依頼、こう受け止めました。</h2>
+  <div class="understand-body">
+    <div class="understand-text">
+      <p>
+        中小企業・個人事業主向けのホームページ制作事業を拡大されている中で、
+        単発の外注ではなく<strong>「継続してお願いできる制作パートナー」</strong>を
+        探されているのだと理解しています。
+      </p>
+      <p>
+        求められているのは、デザインやコーディングの技術だけではなく、
+        クライアントの言葉の裏にある要望を<strong>正しく聞き取り、
+        構成として形にし、最後まで責任を持って仕上げる</strong>力だと考えました。
+      </p>
+      <p>
+        それはまさに、私たちが「一枚の図面を引く」ように仕事を進める、
+        Kairosのスタイルと重なるものです。
+      </p>
+    </div>
+    <div class="blueprint-box">
+      <ul>
+        <li>ヒアリング〜納品までの一貫対応</li>
+        <li>継続的に依頼できる安定した稼働</li>
+        <li>中小企業・個人事業主の予算感への理解</li>
+        <li>単なる作業者ではなく、提案できる姿勢</li>
+        <li>納品後も見据えたコミュニケーション</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="values grid-bg">
+  <div class="section-label">02 / VALUE</div>
+  <h2 class="section-title">Kairosが描ける、5つの工程</h2>
+  <div class="value-grid">
+    <div class="value-card">
+      <span class="value-num">01</span>
+      <h3>ヒアリング設計力</h3>
+      <p>クライアントの曖昧な要望を、具体的な要件と構成に翻訳します。聞くこと自体を「設計」として扱います。</p>
+    </div>
+    <div class="value-card">
+      <span class="value-num">02</span>
+      <h3>一貫制作体制</h3>
+      <p>デザイン・コーディング・実装・公開までを分断せず、一人（一チーム）で最後まで責任を持って担当します。</p>
+    </div>
+    <div class="value-card">
+      <span class="value-num">03</span>
+      <h3>継続対応力</h3>
+      <p>単発ではなく、継続的な案件依頼・追加改修・保守にも柔軟に対応できる稼働体制を整えています。</p>
+    </div>
+    <div class="value-card">
+      <span class="value-num">04</span>
+      <h3>中小企業目線の予算感</h3>
+      <p>50,000円〜100,000円規模の案件でも、過不足のない提案と実装で費用対効果を最大化します。</p>
+    </div>
+    <div class="value-card">
+      <span class="value-num">05</span>
+      <h3>透明な進捗共有</h3>
+      <p>制作の各工程を「図面」として可視化し、進捗報告・確認を都度行うことで手戻りを最小限にします。</p>
+    </div>
+  </div>
+</section>
+
+<section class="timeline-wrap">
+  <div class="section-label">03 / PROCESS</div>
+  <h2 class="section-title">進め方のイメージ</h2>
+  <div class="timeline">
+    <div class="tstep">
+      <div class="num">1</div>
+      <h3>ヒアリング</h3>
+      <p>クライアントの事業内容・目的・要望を丁寧に聞き取り、言語化します。</p>
+    </div>
+    <div class="tstep">
+      <div class="num">2</div>
+      <h3>構成・提案</h3>
+      <p>サイト構成、必要ページ、デザインの方向性をまとめてご提案します。</p>
+    </div>
+    <div class="tstep">
+      <div class="num">3</div>
+      <h3>デザイン制作</h3>
+      <p>業種・ターゲットに合わせたビジュアルデザインを制作します。</p>
+    </div>
+    <div class="tstep">
+      <div class="num">4</div>
+      <h3>実装・コーディング</h3>
+      <p>レスポンシブ対応を含め、正確かつ丁寧にコーディングを行います。</p>
+    </div>
+    <div class="tstep">
+      <div class="num">5</div>
+      <h3>納品・アフター</h3>
+      <p>公開後の動作確認まで対応し、継続的な改修依頼にも備えます。</p>
+    </div>
+  </div>
+</section>
+
+<section class="closing grid-bg">
+  <div class="closing-inner">
+    <div class="cta-stamp">
+      <span>KAIROS</span>
+      <strong>ご相談承ります</strong>
+    </div>
+    <h2>まずは一案件、<br>図面を引かせてください。</h2>
+    <p>
+      継続的な制作パートナーとして、まずは小さな一案件からご一緒できればと考えています。
+      ヒアリングから納品まで、責任を持って対応いたします。
+    </p>
+    <a href="#" class="cta-btn">Kairosに相談する</a>
+  </div>
+</section>
+
+<footer>
+  KAIROS — Web制作・システム開発チーム ｜ ご提案書 for mastusao 様
+</footer>
+
+</body>
+</html>
